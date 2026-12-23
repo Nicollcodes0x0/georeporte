@@ -18,5 +18,6 @@ if (Array.isArray(actuales) && actuales.length > 0) {
 const { reports } = JSON.parse(readFileSync('db.json', 'utf8'));
 for (const { id, ...reporte } of [...reports].reverse()) {
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reporte) });
-  console.log(`POST ${reporte.titulo} → ${r.status}`);
+  const guardado = await r.json().catch(() => ({}));
+  console.log(`POST ${reporte.titulo} → ${r.status} (guardó el título: ${guardado.titulo === reporte.titulo ? 'sí' : 'NO'})`);
 }

@@ -9,8 +9,8 @@
 export const environment = {
   production: true,
   api: {
-    reportes: 'https://jsonplaceholder.typicode.com/posts',
-    tipo: 'jsonplaceholder' as 'json-server' | 'mockapi' | 'jsonplaceholder',
+    reportes: 'https://6b2b40ac087af5a3abc9e76b.mockapi.io/reports',
+    tipo: 'mockapi' as 'json-server' | 'mockapi' | 'jsonplaceholder',
     geocodificacion: 'https://nominatim.openstreetmap.org',
     clima: 'https://api.open-meteo.com/v1/forecast',
   },

@@ -15,22 +15,22 @@ Autora: Nicoll Orellana Aguirre · Docente: Bárbara Walker
 | Puente nativo | Capacitor 8 |
 | Periféricos | `@capacitor/camera`, `@capacitor/geolocation`, `@capacitor/network`, `@capacitor/haptics` |
 | Almacenamiento offline | `@capacitor/preferences` (caché, cola de sincronización, fotos) |
-| Pruebas | Vitest (37 pruebas unitarias), Appium + Jest (demo en emulador Android) |
+| Pruebas | Vitest (38 pruebas unitarias), Appium + Jest (demo en emulador Android) |
 
 ## APIs utilizadas
 
 | API | URL | Uso |
 |---|---|---|
-| API REST CRUD de reportes | `https://my-json-server.typicode.com/nicollcodes0x0/georeporte/reports` | GET (paginado), POST, PUT, PATCH, DELETE |
+| API REST CRUD de reportes | `https://jsonplaceholder.typicode.com/posts` | GET (paginado), POST, PUT, PATCH, DELETE |
 | OpenStreetMap Nominatim | `https://nominatim.openstreetmap.org/reverse` y `/search` | Dirección legible desde el GPS y búsqueda de direcciones |
 | Open-Meteo | `https://api.open-meteo.com/v1/forecast` | Temperatura y clima al registrar |
 | Teselas OpenStreetMap | `https://tile.openstreetmap.org` | Mapa estático en el detalle |
 
-My JSON Server publica el archivo `db.json` de este repositorio como API REST. Acepta las escrituras pero
-no las guarda, así que la app conserva cada cambio en su caché local (offline-first). En desarrollo,
-`npm run api` levanta json-server con el mismo `db.json` y sí guarda los cambios.
-Para usar MockAPI.io, pega la URL del recurso en `src/environments/environment.prod.ts`
-y cambia `paginacion` a `'mockapi'`.
+JSONPlaceholder responde como una API REST real (201, 200, paginación con `X-Total-Count`) pero no guarda
+las escrituras: la app conserva cada cambio en su caché local (offline-first) y lo marca como sincronizado
+cuando el servidor responde 2xx. En desarrollo, `npm run api` levanta json-server con `db.json`, que sí guarda.
+Para usar MockAPI.io, pega la URL del recurso en `src/environments/environment.prod.ts` y cambia `tipo` a `'mockapi'`
+(`scripts/sembrar-api.mjs` carga los reportes de ejemplo si el recurso está vacío).
 
 ## Instalación y ejecución
 
@@ -53,7 +53,7 @@ npx cap open android   # abre Android Studio para ejecutar en el emulador (AVD)
 ### Pruebas
 
 ```bash
-npm run test:unit      # 37 pruebas unitarias con Vitest
+npm run test:unit      # 38 pruebas unitarias con Vitest
 npm run lint           # ESLint + Prettier
 npm run test:appium    # demo con Appium en un emulador encendido (requiere el APK compilado)
 ```

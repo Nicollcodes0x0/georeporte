@@ -42,6 +42,8 @@ async function abrirApp() {
     port: PUERTO_APPIUM,
     path: '/',
     logLevel: 'error',
+    // Varios elementos pueden coincidir (por ejemplo, las tarjetas de la lista): se usa el primero.
+    strictSelectors: false,
     connectionRetryTimeout: 240_000,
     capabilities: {
       platformName: 'Android',
