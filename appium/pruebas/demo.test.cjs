@@ -191,7 +191,7 @@ describe('Demo de GeoReporte en el emulador', () => {
       await esperar(driver, '[data-prueba="titulo-detalle"]');
       await pausa(2500);
       await capturar(driver, '11-detalle');
-      paso('Cambio de estado a "En revisión": PATCH a la API con solo el campo estado');
+      paso('Cambio de estado a "En revisión": se envía a la API (PUT en MockAPI)');
       await tocar(driver, 'button[data-prueba="estado-revision"]');
       await pausa(2000);
       expect(await textoDe(driver, '[data-prueba="estado-detalle"]')).toContain('En revisión');
