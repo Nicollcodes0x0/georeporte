@@ -124,6 +124,9 @@ export class ReportsService {
   });
 
   private pagina = 1;
+  /** Reintento automático de la cola tras un fallo temporal: 3 s, 6 s, 12 s… hasta 60 s. */
+  private esperaReintento = 3000;
+  private temporizador?: ReturnType<typeof setTimeout>;
   private eliminados = new Set<string>();
   private iniciado = false;
 
@@ -147,7 +150,12 @@ export class ReportsService {
       `${reportes.length} reportes desde la caché en ${Math.round(performance.now() - inicio)} ms`,
     );
 
-    this.red.reconectado.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => void this.sincronizar());
+    // Al volver internet se espera un momento a que la red se estabilice y se envía la cola.
+    this.red.reconectado.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.esperaReintento = 3000;
+      this.programarReintento(1500);
+    });
+    this.destroyRef.onDestroy(() => clearTimeout(this.temporizador));
     if (this.red.enLinea()) {
       await this.sincronizar();
       await this.refrescar();
@@ -294,12 +302,15 @@ export class ReportsService {
         try {
           await this.ejecutar(operacion);
           enviadas++;
+          this.esperaReintento = 3000;
           await this.guardarCola(this._cola().slice(1));
         } catch (error) {
           if (error instanceof ErrorApi && error.esTransitorio) {
             // Falla temporal: se conserva la cola y se reintenta al volver la red o en la próxima acción.
             await this.guardarCola([{ ...operacion, intentos: operacion.intentos + 1 }, ...this._cola().slice(1)]);
             this.registro.advertencia('sync', `Sincronización pausada: ${(error as Error).message}`);
+            this.programarReintento(this.esperaReintento);
+            this.esperaReintento = Math.min(this.esperaReintento * 2, 60_000);
             break;
           }
           // Error definitivo (4xx): se descarta la operación y se marca el reporte.
@@ -312,6 +323,11 @@ export class ReportsService {
       this.sincronizando.set(false);
       if (enviadas) this.registro.info('sync', `${enviadas} cambios enviados a la API`);
     }
+  }
+
+  private programarReintento(ms: number): void {
+    clearTimeout(this.temporizador);
+    this.temporizador = setTimeout(() => void this.sincronizar(), ms);
   }
 
   private async ejecutar(operacion: PendingOperation): Promise<void> {

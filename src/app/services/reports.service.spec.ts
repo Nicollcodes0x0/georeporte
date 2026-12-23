@@ -123,7 +123,7 @@ describe('ReportsService (offline-first)', () => {
     expect(servicio.buscarPorId(creado.id)?.sync).toBe('pendiente');
 
     red.emitir(true);
-    await vi.waitFor(() => expect(servicio.pendientes()).toBe(0));
+    await vi.waitFor(() => expect(servicio.pendientes()).toBe(0), { timeout: 4000 });
     expect(api.crear).toHaveBeenCalledTimes(1);
     expect(servicio.buscarPorId(creado.id)).toMatchObject({ remoteId: '101', sync: 'sincronizado' });
   });
@@ -147,6 +147,16 @@ describe('ReportsService (offline-first)', () => {
     await vi.waitFor(() => expect(servicio.sincronizando()).toBe(false));
     expect(servicio.pendientes()).toBe(1);
     expect(servicio.cola()[0].intentos).toBe(1);
+  });
+
+  it('reintenta sola la cola después de un fallo temporal', async () => {
+    const { servicio, redServicio, api } = configurar(true);
+    api.crear.mockReturnValueOnce(throwError(() => new ErrorApi('tiempo agotado', 408)));
+    await redServicio.iniciar();
+    await servicio.iniciar();
+    await servicio.crear(borrador);
+    await vi.waitFor(() => expect(servicio.pendientes()).toBe(0), { timeout: 5000 });
+    expect(api.crear).toHaveBeenCalledTimes(2);
   });
 
   it('al eliminar un reporte del servidor encola el DELETE y lo recuerda', async () => {
