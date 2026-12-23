@@ -139,6 +139,8 @@ export class ReportApiService {
   /** PATCH: cambia solo el estado (Pendiente, En revisión, Resuelto). Envía muy pocos datos. */
   cambiarEstado(remoteId: string, reporte: Report): Observable<void> {
     if (this.esSimulado(remoteId)) return of(undefined);
+    // MockAPI no acepta PATCH: allí el cambio de estado se envía con PUT.
+    if (environment.api.tipo === 'mockapi') return this.actualizar(remoteId, reporte);
     return this.http
       .patch<ReportDto>(`${this.url}/${encodeURIComponent(remoteId)}`, {
         estado: reporte.estado,
