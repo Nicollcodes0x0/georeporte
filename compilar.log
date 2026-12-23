@@ -1,0 +1,30 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names                           | Raw size | Estimated transfer size
+main-ARMGEOHC.js    | main                            |  1.31 MB |               240.38 kB
+styles-NMKAYPJL.css | styles                          | 42.36 kB |                 5.69 kB
+
+                    | Initial total                   |  1.36 MB |               246.08 kB
+
+Lazy chunk files    | Names                           | Raw size | Estimated transfer size
+chunk-OVNLYVXG.js   | core-js                         | 94.28 kB |                28.56 kB
+chunk-DysBfymO.js   | formulario-page                 | 22.18 kB |                 6.85 kB
+chunk-CFXeM5F6.js   | pwa-camera-entry                | 18.82 kB |                 4.91 kB
+chunk-PARCQRHM.js   | dom                             | 18.47 kB |                 5.10 kB
+chunk-BB5QuTAd.js   | reportes-page                   | 15.97 kB |                 4.68 kB
+chunk-DozRQ8s7.js   | detalle-page                    | 12.14 kB |                 4.15 kB
+chunk-DP_aUc66.js   | estado-page                     | 10.14 kB |                 3.04 kB
+chunk-dBjOGEoS.js   | resumen-page                    |  9.49 kB |                 2.89 kB
+chunk-aC_5-lXF.js   | ion-icon-entry                  |  5.73 kB |                 2.16 kB
+chunk-5-jxAuqf.js   | -                               |  4.82 kB |                 1.82 kB
+chunk-BGTd8qXy.js   | p-DiBxeQ_C                      |  4.78 kB |                 1.92 kB
+chunk-DgCnZ0UF.js   | pwa-action-sheet-entry          |  2.72 kB |               831 bytes
+chunk-CYVmuzb7.js   | web                             |  2.27 kB |               784 bytes
+chunk-BB4M3tA7.js   | tabs-page                       |  1.69 kB |               782 bytes
+chunk-DE0MPCC0.js   | pwa-camera-modal-instance-entry |  1.64 kB |               601 bytes
+...and 14 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [5.653 seconds] - 2026-12-23T04:06:44.296Z
+
+Output location: /home/runner/work/georeporte/georeporte/www
+

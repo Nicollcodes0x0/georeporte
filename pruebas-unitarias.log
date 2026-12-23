@@ -1,0 +1,137 @@
+
+> georeporte@1.0.0 test:unit
+> ng test --no-watch
+
+Using Vitest configuration file: /home/runner/work/georeporte/georeporte/vitest.config.mts
+❯ Building...
+✔ Building...
+Initial chunk files                         | Names                                    |  Raw size
+styles.css                                  | styles                                   |  52.01 kB | 
+spec-app-services-reports.service.js        | spec-app-services-reports.service        |  25.43 kB | 
+spec-app-services-peripherals.service.js    | spec-app-services-peripherals.service    |  13.30 kB | 
+spec-app-services-geo-enrichment.service.js | spec-app-services-geo-enrichment.service |   8.87 kB | 
+chunk-G6ZUTMBT.js                           | -                                        |   7.08 kB | 
+chunk-WQAZXA27.js                           | -                                        |   7.02 kB | 
+chunk-JBWBLPNK.js                           | -                                        |   5.24 kB | 
+spec-app-services-report-api.service.js     | spec-app-services-report-api.service     |   4.69 kB | 
+chunk-NB45LBDR.js                           | -                                        |   3.89 kB | 
+spec-app-core-http.js                       | spec-app-core-http                       |   3.77 kB | 
+chunk-KA77M3HF.js                           | -                                        |   3.27 kB | 
+chunk-QAYEJQCI.js                           | -                                        |   2.81 kB | 
+init-testbed.js                             | init-testbed                             |   2.27 kB | 
+vitest-mock-patch.js                        | vitest-mock-patch                        |   1.02 kB | 
+setup-test-setup.js                         | setup-test-setup                         | 414 bytes | 
+chunk-F374IT3N.js                           | -                                        | 395 bytes | 
+init-compiler.js                            | init-compiler                            | 166 bytes | 
+
+                                            | Initial total                            | 141.64 kB
+
+Application bundle generation complete. [1.818 seconds] - 2026-12-23T04:06:31.759Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/georeporte/georeporte[39m
+
+[90mstderr[2m | src/app/services/report-api.service.spec.ts[2m > [22m[2mReportApiService (API REST CRUD)[2m > [22m[2mconvierte un 404 en un mensaje claro
+[22m[39m[GeoReporte][http] GET http://localhost:3000/reports/99 falló (404) "El reporte ya no existe en el servidor"
+
+ [32m✓[39m [30m[43m app [49m[39m src/app/services/report-api.service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+[90mstdout[2m | src/app/services/peripherals.service.spec.ts[2m > [22m[2mPeripheralsService (cámara, GPS y vibración)[2m > [22m[2mpide la foto con calidad y tamaño máximo controlados
+[22m[39m[GeoReporte][camara] Foto lista: 3 KB → 3 KB (miniatura 3 KB)
+
+[90mstdout[2m | src/app/services/peripherals.service.spec.ts[2m > [22m[2mPeripheralsService (cámara, GPS y vibración)[2m > [22m[2msigue el flujo checkPermissions → requestPermissions cuando el permiso no se ha pedido
+[22m[39m[GeoReporte][camara] Foto lista: 3 KB → 3 KB (miniatura 3 KB)
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mmuestra primero la caché y luego combina con la API
+[22m[39m[GeoReporte][cache] 1 reportes desde la caché en 0 ms
+
+[90mstdout[2m | src/app/services/peripherals.service.spec.ts[2m > [22m[2mPeripheralsService (cámara, GPS y vibración)[2m > [22m[2melegir desde la galería no exige el permiso de cámara
+[22m[39m[GeoReporte][camara] Foto lista: 3 KB → 3 KB (miniatura 3 KB)
+
+[90mstdout[2m | src/app/services/peripherals.service.spec.ts[2m > [22m[2mPeripheralsService (cámara, GPS y vibración)[2m > [22m[2mobtiene la ubicación con alta precisión y tiempo máximo
+[22m[39m[GeoReporte][gps] Ubicación en 0 ms (±9 m)
+
+[90mstderr[2m | src/app/services/peripherals.service.spec.ts[2m > [22m[2mPeripheralsService (cámara, GPS y vibración)[2m > [22m[2msi la alta precisión se agota, reintenta con precisión normal
+[22m[39m[GeoReporte][gps] Alta precisión sin respuesta; se intenta con precisión normal
+
+[90mstdout[2m | src/app/services/peripherals.service.spec.ts[2m > [22m[2mPeripheralsService (cámara, GPS y vibración)[2m > [22m[2msi la alta precisión se agota, reintenta con precisión normal
+[22m[39m[GeoReporte][gps] Ubicación en 1 ms (±9 m)
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2msin conexión guarda el reporte en la cola y lo envía al volver internet
+[22m[39m[GeoReporte][red] Sin conexión
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2msin conexión guarda el reporte en la cola y lo envía al volver internet
+[22m[39m[GeoReporte][cache] 0 reportes desde la caché en 0 ms
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2msin conexión guarda el reporte en la cola y lo envía al volver internet
+[22m[39m[GeoReporte][reportes] Reporte creado: Luminaria apagada
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2msin conexión guarda el reporte en la cola y lo envía al volver internet
+[22m[39m[GeoReporte][red] Conexión recuperada (wifi)
+
+ [32m✓[39m [30m[43m app [49m[39m src/app/services/peripherals.service.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+[90mstderr[2m | src/app/core/http.spec.ts[2m > [22m[2mInterceptor HTTP[2m > [22m[2mcon HttpClient[2m > [22m[2mreintenta un GET ante un 503 y luego responde
+[22m[39m[GeoReporte][http] Reintento 1 de GET https://servidor.cl/datos
+
+[90mstderr[2m | src/app/core/http.spec.ts[2m > [22m[2mInterceptor HTTP[2m > [22m[2mcon HttpClient[2m > [22m[2mno reintenta un POST (evita crear reportes duplicados)
+[22m[39m[GeoReporte][http] POST https://servidor.cl/reports falló (503) "El servidor tuvo un problema. Intenta más tarde"
+
+ [32m✓[39m [30m[43m app [49m[39m src/app/core/http.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+[90mstderr[2m | src/app/services/geo-enrichment.service.spec.ts[2m > [22m[2mGeoEnrichmentService (Nominatim y Open-Meteo)[2m > [22m[2msi la API falla devuelve null sin romper el formulario
+[22m[39m[GeoReporte][http] GET https://nominatim.openstreetmap.org/reverse falló (400) "Los datos enviados no son válidos"
+
+[90mstderr[2m | src/app/services/geo-enrichment.service.spec.ts[2m > [22m[2mGeoEnrichmentService (Nominatim y Open-Meteo)[2m > [22m[2msi la API falla devuelve null sin romper el formulario
+[22m[39m[GeoReporte][apis] No se pudo consultar nominatim.openstreetmap.org/reverse ErrorApi: Los datos enviados no son válidos
+
+ [32m✓[39m [30m[43m app [49m[39m src/app/services/geo-enrichment.service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2msin conexión guarda el reporte en la cola y lo envía al volver internet
+[22m[39m[GeoReporte][sync] 1 cambios enviados a la API
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mno duplica operaciones: editar antes de sincronizar actualiza el mismo POST
+[22m[39m[GeoReporte][red] Sin conexión
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mno duplica operaciones: editar antes de sincronizar actualiza el mismo POST
+[22m[39m[GeoReporte][cache] 0 reportes desde la caché en 0 ms
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mno duplica operaciones: editar antes de sincronizar actualiza el mismo POST
+[22m[39m[GeoReporte][reportes] Reporte creado: Luminaria apagada
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mmantiene la cola ante un fallo transitorio del servidor
+[22m[39m[GeoReporte][cache] 0 reportes desde la caché en 0 ms
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mmantiene la cola ante un fallo transitorio del servidor
+[22m[39m[GeoReporte][reportes] Reporte creado: Luminaria apagada
+
+[90mstderr[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mmantiene la cola ante un fallo transitorio del servidor
+[22m[39m[GeoReporte][sync] Sincronización pausada: caído
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mreintenta sola la cola después de un fallo temporal
+[22m[39m[GeoReporte][cache] 0 reportes desde la caché en 0 ms
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mreintenta sola la cola después de un fallo temporal
+[22m[39m[GeoReporte][reportes] Reporte creado: Luminaria apagada
+
+[90mstderr[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mreintenta sola la cola después de un fallo temporal
+[22m[39m[GeoReporte][sync] Sincronización pausada: tiempo agotado
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mreintenta sola la cola después de un fallo temporal
+[22m[39m[GeoReporte][sync] 1 cambios enviados a la API
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mal eliminar un reporte del servidor encola el DELETE y lo recuerda
+[22m[39m[GeoReporte][cache] 0 reportes desde la caché en 0 ms
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mal eliminar un reporte del servidor encola el DELETE y lo recuerda
+[22m[39m[GeoReporte][reportes] Reporte eliminado: Desde la API
+
+[90mstdout[2m | src/app/services/reports.service.spec.ts[2m > [22m[2mReportsService (offline-first)[2m > [22m[2mal eliminar un reporte del servidor encola el DELETE y lo recuerda
+[22m[39m[GeoReporte][sync] 1 cambios enviados a la API
+
+ [32m✓[39m [30m[43m app [49m[39m src/app/services/reports.service.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 4615[2mms[22m[39m
+   [32m✓[39m ReportsService (offline-first) [2m(6)[22m
+     [33m[2m✓[22m[39m sin conexión guarda el reporte en la cola y lo envía al volver internet[33m 1511[2mms[22m[39m
+     [33m[2m✓[22m[39m reintenta sola la cola después de un fallo temporal[33m 3014[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m   Start at [22m 04:06:32
+[2m   Duration [22m 5.82s[2m (tests 52%, environment 31%, setup 11%, transform 5%, import 1%)[22m
+

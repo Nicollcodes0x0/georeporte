@@ -1,0 +1,67 @@
+[
+  {
+    "nombre": "Lista de reportes desde la API REST",
+    "ok": true,
+    "ms": 3698
+  },
+  {
+    "nombre": "Menú lateral",
+    "ok": true,
+    "ms": 10546
+  },
+  {
+    "nombre": "Buscador con debounce y filtros",
+    "ok": true,
+    "ms": 11447
+  },
+  {
+    "nombre": "Permiso de ubicación y GPS",
+    "ok": true,
+    "ms": 20614
+  },
+  {
+    "nombre": "Validaciones del formulario",
+    "ok": true,
+    "ms": 4778
+  },
+  {
+    "nombre": "Permiso de cámara y foto",
+    "ok": true,
+    "ms": 25805
+  },
+  {
+    "nombre": "Crear reporte",
+    "ok": true,
+    "ms": 20239
+  },
+  {
+    "nombre": "Detalle y cambio de estado",
+    "ok": true,
+    "ms": 12691
+  },
+  {
+    "nombre": "Modo sin conexión con cola",
+    "ok": true,
+    "ms": 25212
+  },
+  {
+    "nombre": "Sincronización automática al volver internet",
+    "ok": true,
+    "ms": 4164
+  },
+  {
+    "nombre": "Búsqueda de dirección con debounce y cancelación",
+    "ok": true,
+    "ms": 10784
+  },
+  {
+    "nombre": "Monitor de red y caché",
+    "ok": true,
+    "ms": 11564
+  },
+  {
+    "nombre": "Eliminar con confirmación",
+    "ok": true,
+    "ms": 13644
+  }
+]

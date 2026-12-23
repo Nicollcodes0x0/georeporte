@@ -1,0 +1,19 @@
+{"t":1797999085907,"texto":"GeoReporte abre al instante con la caché y trae los reportes desde la API REST"}
+{"t":1797999089591,"texto":"Menú lateral (ion-menu): estado de conexión, filtros rápidos y sincronización"}
+{"t":1797999100137,"texto":"Buscador (ion-searchbar) con debounce y filtros por estado y categoría"}
+{"t":1797999111585,"texto":"Botón flotante (ion-fab) → Nuevo reporte. Android pide el permiso de ubicación"}
+{"t":1797999122891,"texto":"GPS: coordenadas y precisión; Nominatim entrega la dirección y Open-Meteo el clima"}
+{"t":1797999132198,"texto":"Validaciones reactivas: el formulario avisa campo por campo qué falta"}
+{"t":1797999136976,"texto":"Cámara: Android pide el permiso y se abre la cámara del sistema"}
+{"t":1797999159778,"texto":"La foto se comprime (1024 px y miniatura de 240 px) y se muestra la vista previa"}
+{"t":1797999162781,"texto":"Se completan título, categoría (ion-select), prioridad y descripción"}
+{"t":1797999174710,"texto":"Enviar: POST a la API, aviso (ion-toast) y vibración (haptics); el formulario se limpia solo"}
+{"t":1797999183020,"texto":"Detalle (/reporte/:id): foto, mapa, dirección, clima y estado de sincronización"}
+{"t":1797999188701,"texto":"Cambio de estado a \"En revisión\": PATCH a la API con solo el campo estado"}
+{"t":1797999195711,"texto":"Se corta internet en el emulador: chip Offline y aviso, gracias a @capacitor/network"}
+{"t":1797999197758,"texto":"Sin conexión se puede seguir reportando: el reporte queda en la cola local"}
+{"t":1797999220923,"texto":"Vuelve internet: la cola se envía sola a la API y el contador queda en 0"}
+{"t":1797999225087,"texto":"Sin GPS se puede buscar la dirección: debounce + switchMap cancelan las búsquedas anteriores"}
+{"t":1797999235872,"texto":"Estado de red y caché: latencia, respuestas desde caché, búsquedas canceladas y cola"}
+{"t":1797999247436,"texto":"Eliminar pide confirmación (ion-alert) y envía DELETE a la API"}
+{"t":1797999258215,"texto":"Fin de la demostración"}
