@@ -1,0 +1,114 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menú" data-prueba="boton-menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Reportes</ion-title>
+    <span slot="end" class="chip-red" [class.offline]="!red.enLinea()" data-prueba="chip-red">
+      <span class="punto" aria-hidden="true"></span>{{ red.enLinea() ? 'Online' : 'Offline' }}
+    </span>
+  </ion-toolbar>
+  <ion-toolbar class="barra-secundaria">
+    <ion-searchbar
+      placeholder="Buscar por título, calle o detalle"
+      [value]="servicio.filtros().texto"
+      (ionInput)="buscar($event)"
+      inputmode="search"
+      show-clear-button="focus"
+      data-prueba="buscador"
+    ></ion-searchbar>
+  </ion-toolbar>
+  @if (!red.enLinea()) {
+  <div class="banner-offline" role="status" data-prueba="banner-offline">
+    <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+    Sin conexión. Puedes seguir reportando: se enviará al volver internet.
+  </div>
+  }
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingText="Actualizando…"></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-segment
+    [value]="servicio.filtros().estado"
+    (ionChange)="cambiarEstado($event)"
+    class="filtro-estado"
+    [scrollable]="true"
+  >
+    <ion-segment-button value="todos"><ion-label>Todos</ion-label></ion-segment-button>
+    <ion-segment-button value="pendiente"><ion-label>Pendientes</ion-label></ion-segment-button>
+    <ion-segment-button value="revision"><ion-label>En revisión</ion-label></ion-segment-button>
+    <ion-segment-button value="resuelto"><ion-label>Resueltos</ion-label></ion-segment-button>
+  </ion-segment>
+
+  <div class="chips-categoria" role="group" aria-label="Filtrar por categoría">
+    @for (c of categorias; track c[0]) {
+    <ion-chip
+      [outline]="servicio.filtros().categoria !== c[0]"
+      [color]="servicio.filtros().categoria === c[0] ? 'primary' : undefined"
+      (click)="alternarCategoria(c[0])"
+      [attr.aria-pressed]="servicio.filtros().categoria === c[0]"
+    >
+      <ion-icon [name]="c[1].icono" aria-hidden="true"></ion-icon>
+      <ion-label>{{ c[1].etiqueta }}</ion-label>
+    </ion-chip>
+    }
+  </div>
+
+  @if (servicio.error() && red.enLinea()) {
+  <div class="aviso-error" role="alert">
+    <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+    <span>{{ servicio.error() }}</span>
+    <ion-button size="small" fill="clear" (click)="reintentar()" data-prueba="reintentar">Reintentar</ion-button>
+  </div>
+  } @if (cargaInicial()) {
+  <!-- Rendimiento percibido: esqueletos con la forma de las tarjetas mientras llegan los datos -->
+  @for (e of esqueletos; track e) {
+  <div class="tarjeta esqueleto" aria-hidden="true">
+    <ion-skeleton-text [animated]="true" class="esq-foto"></ion-skeleton-text>
+    <div class="esq-textos">
+      <ion-skeleton-text [animated]="true" style="width: 35%"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 85%"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+    </div>
+  </div>
+  } } @else if (servicio.filtrados().length === 0) { @if (servicio.hayFiltros()) {
+  <div class="vacio" data-prueba="sin-resultados">
+    <div class="icono-vacio"><ion-icon name="search-outline" aria-hidden="true"></ion-icon></div>
+    <h2>Sin resultados</h2>
+    <p>Ningún reporte coincide con la búsqueda o los filtros.</p>
+    <ion-button fill="outline" (click)="limpiarFiltros()">Quitar filtros</ion-button>
+  </div>
+  } @else {
+  <div class="vacio" data-prueba="lista-vacia">
+    <div class="icono-vacio"><ion-icon name="document-text-outline" aria-hidden="true"></ion-icon></div>
+    <h2>Aún no hay reportes</h2>
+    <p>Registra la primera incidencia con foto y ubicación.</p>
+    <ion-button (click)="nuevo()">Crear primer reporte</ion-button>
+  </div>
+  } } @else {
+  <p class="contador texto-meta" aria-live="polite">
+    {{ servicio.filtrados().length }} {{ servicio.filtrados().length === 1 ? 'reporte' : 'reportes' }}
+  </p>
+  <ion-list lines="none" class="lista" data-prueba="lista-reportes">
+    @for (r of mostrados(); track r.id) {
+    <app-tarjeta-reporte [reporte]="r"></app-tarjeta-reporte>
+    }
+  </ion-list>
+  }
+
+  <ion-infinite-scroll
+    (ionInfinite)="cargarMas($event)"
+    [disabled]="visibles() >= servicio.filtrados().length && !servicio.hayMas()"
+  >
+    <ion-infinite-scroll-content loadingText="Cargando más reportes…"></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="secondary" (click)="nuevo()" aria-label="Nuevo reporte" data-prueba="fab-nuevo">
+      <ion-icon name="add" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

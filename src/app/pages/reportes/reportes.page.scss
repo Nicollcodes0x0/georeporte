@@ -1,0 +1,124 @@
+.chip-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: var(--gr-espacio-3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+
+  .punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+  }
+
+  &.offline .punto {
+    background: #cbd5e1;
+  }
+}
+
+ion-searchbar {
+  --background: #fff;
+  --border-radius: var(--gr-radio-chico);
+  --box-shadow: none;
+  padding: 0;
+  min-height: var(--gr-tactil);
+}
+
+.filtro-estado {
+  margin-top: var(--gr-espacio-3);
+  --background: #e6ecef;
+  border-radius: var(--gr-radio-chico);
+
+  ion-segment-button {
+    --indicator-color: var(--ion-color-primary);
+    --indicator-height: 3px;
+    --color: var(--gr-texto-secundario);
+    --color-checked: var(--ion-color-primary);
+    min-height: var(--gr-tactil);
+    text-transform: none;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}
+
+.chips-categoria {
+  display: flex;
+  gap: var(--gr-espacio-2);
+  overflow-x: auto;
+  padding: var(--gr-espacio-3) 0 var(--gr-espacio-1);
+  scrollbar-width: none;
+
+  ion-chip {
+    flex-shrink: 0;
+    margin: 0;
+    min-height: 36px;
+    font-weight: 600;
+
+    ion-icon {
+      color: inherit;
+      font-size: 18px;
+    }
+  }
+}
+
+.contador {
+  margin: var(--gr-espacio-2) 0;
+}
+
+.lista {
+  background: transparent;
+  padding: 0 0 96px;
+}
+
+.aviso-error {
+  display: flex;
+  align-items: center;
+  gap: var(--gr-espacio-2);
+  margin: var(--gr-espacio-3) 0;
+  padding: var(--gr-espacio-2) var(--gr-espacio-3);
+  border-radius: var(--gr-radio-chico);
+  background: #fdecea;
+  color: var(--ion-color-danger);
+  font-size: var(--gr-texto-meta);
+  font-weight: 600;
+
+  span {
+    flex: 1;
+  }
+}
+
+.esqueleto {
+  display: flex;
+  gap: var(--gr-espacio-3);
+  margin-top: var(--gr-espacio-3);
+
+  .esq-foto {
+    width: 76px;
+    height: 76px;
+    border-radius: var(--gr-radio-chico);
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .esq-textos {
+    flex: 1;
+
+    ion-skeleton-text {
+      height: 14px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+  }
+}
+
+ion-fab-button {
+  --box-shadow: 0 4px 14px rgba(242, 165, 22, 0.45);
+  width: 60px;
+  height: 60px;
+}

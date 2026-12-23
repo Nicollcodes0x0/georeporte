@@ -7,7 +7,7 @@ android/
 ios/
 .gradle/
 coverage/
-reportes/
+/reportes/
 test-results/
 *.log
 .DS_Store
