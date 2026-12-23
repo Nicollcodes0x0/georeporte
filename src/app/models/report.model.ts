@@ -62,11 +62,11 @@ export type ReportDraft = Pick<Report, 'titulo' | 'descripcion' | 'categoria' | 
  */
 export interface ReportDto {
   id?: string | number;
-  titulo: string;
-  descripcion: string;
-  categoria: string;
-  prioridad: string;
-  estado: string;
+  titulo?: string;
+  descripcion?: string;
+  categoria?: string;
+  prioridad?: string;
+  estado?: string;
   latitud?: number | null;
   longitud?: number | null;
   precision?: number | null;
@@ -76,6 +76,9 @@ export interface ReportDto {
   miniatura?: string | null;
   creadoEn?: string;
   actualizadoEn?: string;
+  /** Campos de JSONPlaceholder (/posts), cuando se usa esa API. */
+  title?: string;
+  body?: string;
 }
 
 /** Operación guardada en la cola local mientras no hay conexión. */
@@ -112,14 +115,14 @@ export const PRIORIDADES: Record<ReportPriority, { etiqueta: string; color: stri
 export const ORDEN_ESTADOS: ReportStatus[] = ['pendiente', 'revision', 'resuelto'];
 
 /** Valida que un texto sea una categoría conocida; si no, usa "otro". */
-export function aCategoria(valor: string): ReportCategory {
-  return valor in CATEGORIAS ? (valor as ReportCategory) : 'otro';
+export function aCategoria(valor: string | undefined): ReportCategory {
+  return valor && valor in CATEGORIAS ? (valor as ReportCategory) : 'otro';
 }
 
-export function aEstado(valor: string): ReportStatus {
-  return valor in ESTADOS ? (valor as ReportStatus) : 'pendiente';
+export function aEstado(valor: string | undefined): ReportStatus {
+  return valor && valor in ESTADOS ? (valor as ReportStatus) : 'pendiente';
 }
 
-export function aPrioridad(valor: string): ReportPriority {
-  return valor in PRIORIDADES ? (valor as ReportPriority) : 'media';
+export function aPrioridad(valor: string | undefined): ReportPriority {
+  return valor && valor in PRIORIDADES ? (valor as ReportPriority) : 'media';
 }

@@ -296,11 +296,17 @@ export class FormularioPage {
         await this.mostrar('Cambios guardados', 'success');
         void this.router.navigate(['/reporte', id], { replaceUrl: true });
       } else {
-        await this.reportes.crear(borrador, this.foto()?.completa);
+        const creado = await this.reportes.crear(borrador, this.foto()?.completa);
         await this.perifericos.confirmarConVibracion();
+        await this.reportes.esperarSincronizacion();
+        const enviado = this.reportes.buscarPorId(creado.id)?.sync === 'sincronizado';
         await this.mostrar(
-          this.red.enLinea() ? 'Reporte enviado' : 'Reporte guardado. Se enviará al volver la conexión',
-          this.red.enLinea() ? 'success' : 'medium',
+          enviado
+            ? 'Reporte enviado'
+            : this.red.enLinea()
+              ? 'Reporte guardado. Se enviará cuando el servidor responda'
+              : 'Reporte guardado. Se enviará al volver la conexión',
+          enviado ? 'success' : 'medium',
         );
         this.limpiar();
         void this.router.navigateByUrl('/tabs/reportes');

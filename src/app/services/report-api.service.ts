@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams, type HttpResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { type Observable, map } from 'rxjs';
+import { type Observable, map, of } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import { type Report, type ReportDto, aCategoria, aEstado, aPrioridad } from '../models/report.model';
@@ -17,6 +17,19 @@ export interface PaginaReportes {
 
 /** Convierte el DTO de la API en el modelo de la app (mapeo limpio de JSON). */
 export function desdeDto(dto: ReportDto): Report {
+  // JSONPlaceholder devuelve publicaciones (title, body): se adaptan al modelo como reportes de ejemplo.
+  if (dto.titulo === undefined && dto.title !== undefined) {
+    const n = Number(dto.id) || 0;
+    dto = {
+      ...dto,
+      titulo: dto.title.charAt(0).toUpperCase() + dto.title.slice(1),
+      descripcion: dto.body ?? '',
+      categoria: 'otro',
+      prioridad: 'media',
+      estado: ['pendiente', 'revision', 'resuelto'][n % 3],
+      creadoEn: new Date(Date.UTC(2026, 11, 20, 12) - n * 3_600_000).toISOString(),
+    };
+  }
   const remoteId = dto.id !== undefined && dto.id !== null ? String(dto.id) : undefined;
   const ubicacion =
     typeof dto.latitud === 'number' && typeof dto.longitud === 'number'
@@ -26,7 +39,7 @@ export function desdeDto(dto: ReportDto): Report {
   return {
     id: remoteId ? `remoto-${remoteId}` : crypto.randomUUID(),
     remoteId,
-    titulo: dto.titulo ?? 'Sin título',
+    titulo: dto.titulo || 'Sin título',
     descripcion: dto.descripcion ?? '',
     categoria: aCategoria(dto.categoria),
     prioridad: aPrioridad(dto.prioridad),
@@ -69,7 +82,7 @@ export function aDto(reporte: Report): ReportDto {
 /**
  * Servicio HTTP de la API REST de reportes (CRUD: GET, POST, PUT/PATCH, DELETE).
  * Está tipado con DTOs y es la única parte de la app que conoce las URLs del servidor.
- * Funciona con json-server / My JSON Server (_page, _limit) y con MockAPI.io (page, limit).
+ * Funciona con json-server (_page, _limit), MockAPI.io (page, limit) y JSONPlaceholder (/posts).
  */
 @Injectable({ providedIn: 'root' })
 export class ReportApiService {
@@ -78,11 +91,14 @@ export class ReportApiService {
 
   /** GET paginado, ordenado del más reciente al más antiguo. */
   listar(pagina: number, tamano = TAMANO_PAGINA): Observable<PaginaReportes> {
-    const mockapi = environment.api.paginacion === 'mockapi';
+    const mockapi = environment.api.tipo === 'mockapi';
+    const placeholder = environment.api.tipo === 'jsonplaceholder';
     const params = new HttpParams({
       fromObject: mockapi
         ? { page: pagina, limit: tamano, sortBy: 'creadoEn', order: 'desc' }
-        : { _page: pagina, _limit: tamano, _sort: 'creadoEn', _order: 'desc' },
+        : placeholder
+          ? { userId: 1, _page: pagina, _limit: tamano }
+          : { _page: pagina, _limit: tamano, _sort: 'creadoEn', _order: 'desc' },
     });
     return this.http.get<ReportDto[]>(this.url, { params, observe: 'response' }).pipe(
       map((respuesta: HttpResponse<ReportDto[]>) => {
@@ -104,8 +120,17 @@ export class ReportApiService {
     return this.http.post<ReportDto>(this.url, aDto(reporte)).pipe(map((dto) => String(dto.id)));
   }
 
+  /**
+   * JSONPlaceholder responde 201 a un POST pero no guarda el recurso (siempre asigna el id 101):
+   * un PUT o PATCH posterior sobre ese id devuelve error. En ese caso no se envía nada.
+   */
+  private esSimulado(remoteId: string): boolean {
+    return environment.api.tipo === 'jsonplaceholder' && Number(remoteId) > 100;
+  }
+
   /** PUT: reemplaza el reporte completo (al editarlo). */
   actualizar(remoteId: string, reporte: Report): Observable<void> {
+    if (this.esSimulado(remoteId)) return of(undefined);
     return this.http
       .put<ReportDto>(`${this.url}/${encodeURIComponent(remoteId)}`, aDto(reporte))
       .pipe(map(() => undefined));
@@ -113,6 +138,7 @@ export class ReportApiService {
 
   /** PATCH: cambia solo el estado (Pendiente, En revisión, Resuelto). Envía muy pocos datos. */
   cambiarEstado(remoteId: string, reporte: Report): Observable<void> {
+    if (this.esSimulado(remoteId)) return of(undefined);
     return this.http
       .patch<ReportDto>(`${this.url}/${encodeURIComponent(remoteId)}`, {
         estado: reporte.estado,

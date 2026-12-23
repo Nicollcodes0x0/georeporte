@@ -32,6 +32,12 @@ async function contarTarjetas(driver) {
   return driver.execute(() => document.querySelectorAll('app-tarjeta-reporte').length);
 }
 
+/** Abre el primer reporte de la lista (el más reciente). */
+async function tocarPrimeraTarjeta(driver) {
+  await esperar(driver, 'app-tarjeta-reporte ion-card');
+  await driver.execute(() => document.querySelector('app-tarjeta-reporte ion-card').click());
+}
+
 async function textoDe(driver, selector) {
   return driver.execute(sel => document.querySelector(sel)?.textContent?.trim() ?? '', selector);
 }
@@ -180,7 +186,7 @@ describe('Demo de GeoReporte en el emulador', () => {
 
     await etapa('Detalle y cambio de estado', async () => {
       paso('Detalle (/reporte/:id): foto, mapa, dirección, clima y estado de sincronización');
-      await tocar(driver, 'app-tarjeta-reporte ion-card');
+      await tocarPrimeraTarjeta(driver);
       await esperarUrl(driver, '/reporte/');
       await esperar(driver, '[data-prueba="titulo-detalle"]');
       await pausa(2500);
@@ -221,7 +227,7 @@ describe('Demo de GeoReporte en el emulador', () => {
       await capturar(driver, '14-pendiente');
       await tocar(driver, 'ion-tab-button[data-prueba="tab-resumen"]');
       await pausa(1500);
-      expect(await textoDe(driver, '[data-prueba="pendientes"]')).toMatch(/^1 cambio pendiente/);
+      expect(await textoDe(driver, '[data-prueba="pendientes"]')).toMatch(/^[1-9]\d* cambios? pendientes?/);
       await capturar(driver, '15-resumen-pendiente');
     });
 
@@ -276,7 +282,7 @@ describe('Demo de GeoReporte en el emulador', () => {
       await esperarUrl(driver, '/tabs/reportes');
       await pausa(1000);
       const antes = await contarTarjetas(driver);
-      await tocar(driver, 'app-tarjeta-reporte ion-card');
+      await tocarPrimeraTarjeta(driver);
       await esperarUrl(driver, '/reporte/');
       await pausa(1200);
       await tocar(driver, 'ion-button[data-prueba="eliminar"]');

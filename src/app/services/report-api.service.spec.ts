@@ -62,6 +62,14 @@ describe('ReportApiService (API REST CRUD)', () => {
     expect(r.sync).toBe('sincronizado');
   });
 
+  it('adapta las publicaciones de JSONPlaceholder (title, body) al modelo de reporte', () => {
+    const r = desdeDto({ id: 4, title: 'eum et est occaecati', body: 'ullam et saepe' });
+    expect(r.titulo).toBe('Eum et est occaecati');
+    expect(r.descripcion).toBe('ullam et saepe');
+    expect(r.estado).toBe('revision');
+    expect(r.remoteId).toBe('4');
+  });
+
   it('envía solo la miniatura en el DTO, nunca la foto completa', () => {
     const dto = aDto(reporte);
     expect(dto.miniatura).toBe(reporte.miniatura);

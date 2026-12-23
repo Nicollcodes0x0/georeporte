@@ -23,8 +23,9 @@ cat reportes/dispositivo.json
 adb install -r "$APK"
 
 # ¿Responde la API REST externa? (queda en el registro)
-curl -s -o /dev/null -w "API reportes: HTTP %{http_code} en %{time_total}s\n" \
-  "https://my-json-server.typicode.com/${GITHUB_REPOSITORY}/reports?_page=1&_limit=10" | tee reportes/api.txt
+node scripts/sembrar-api.mjs || true
+API_URL=$(grep -oE "reportes: '[^']+'" src/environments/environment.prod.ts | sed "s/reportes: '//; s/'$//")
+curl -s -o /dev/null -w "API reportes ($API_URL): HTTP %{http_code} en %{time_total}s\n" "$API_URL" | tee reportes/api.txt
 
 # Grabación de pantalla en tramos (screenrecord graba como máximo 3 minutos por archivo).
 grabar() {

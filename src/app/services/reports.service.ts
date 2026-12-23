@@ -266,6 +266,13 @@ export class ReportsService {
     void this.sincronizar();
   }
 
+  /** Espera a que termine el envío en curso (como máximo maxMs), para informar el resultado al usuario. */
+  async esperarSincronizacion(maxMs = 8000): Promise<void> {
+    const limite = Date.now() + maxMs;
+    await new Promise((r) => setTimeout(r, 50));
+    while (this.sincronizando() && Date.now() < limite) await new Promise((r) => setTimeout(r, 100));
+  }
+
   /** Borra los datos locales y vuelve a pedir los reportes a la API. */
   async vaciarCache(): Promise<void> {
     await this.almacenamiento.limpiarTodo();
