@@ -63,6 +63,10 @@ Cada `git push` ejecuta `.github/workflows/demo-emulador.yml`: corre las pruebas
 abre un emulador Android 15 (Pixel 7 Pro), y Appium recorre la app mientras se graba la pantalla.
 El video, las capturas, los registros de Logcat y el APK quedan en la rama **resultados**.
 
+## Presentación
+
+Página explicativa animada en `docs/index.html` (GitHub Pages: https://nicollcodes0x0.github.io/georeporte/).
+
 ## Estructura
 
 ```
