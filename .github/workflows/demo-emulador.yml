@@ -1,0 +1,136 @@
+# Compila GeoReporte, la instala en un emulador Android en la nube y graba la demostración.
+# 1. Pruebas unitarias + compilación web + APK de Android.
+# 2. Emulador Android 15 (Pixel 7 Pro): Appium recorre la app mientras se graba la pantalla.
+# 3. Publica el video, las capturas, los registros y el APK en la rama "resultados".
+name: Demo en emulador Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    name: Pruebas y APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Pruebas unitarias (Vitest)
+        run: |
+          mkdir -p reportes
+          npm run test:unit 2>&1 | tee reportes/pruebas-unitarias.log
+
+      - name: Compilar la app web (producción)
+        run: npx ng build 2>&1 | tee reportes/compilar.log
+
+      - name: Crear el proyecto Android y compilar el APK
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          node scripts/configurar-android.mjs
+          npx cap sync android
+          cd android && ./gradlew assembleDebug --no-daemon 2>&1 | tail -20
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-compilacion
+          path: reportes/
+
+  demo:
+    name: Demo en Android 15 (Pixel 7 Pro)
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Activar KVM para el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Instalar dependencias, Appium y ffmpeg
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npx appium driver install uiautomator2
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: android/app/build/outputs/apk/debug
+
+      - name: Emulador + demo grabada
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
+          script: bash scripts/ci-demo.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-demo
+          path: reportes/
+
+  publicar:
+    name: Publicar resultados
+    needs: [compilar, demo]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: descargas
+      - name: Publicar en la rama "resultados"
+        run: |
+          mkdir -p resultados
+          cp -r descargas/resultados-demo/. resultados/ 2>/dev/null || true
+          cp -r descargas/resultados-compilacion/. resultados/ 2>/dev/null || true
+          cp descargas/apk/app-debug.apk resultados/GeoReporte.apk 2>/dev/null || true
+          rm -rf resultados/video resultados/.grabando
+          node scripts/ci-resumen.mjs resultados > resultados/README.md || true
+          cd resultados
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b resultados
+          git add -A
+          git commit -q -m "Demo en emulador (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" resultados

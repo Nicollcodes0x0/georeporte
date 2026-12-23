@@ -1,0 +1,37 @@
+<ion-card button [routerLink]="['/reporte', reporte().id]" class="tarjeta-reporte" data-prueba="tarjeta-reporte">
+  <ion-item lines="none" detail="false">
+    <ion-thumbnail slot="start" class="miniatura">
+      @if (reporte().miniatura) {
+        <img [src]="reporte().miniatura" [alt]="'Foto de ' + reporte().titulo" loading="lazy" />
+      } @else {
+        <div class="sin-foto" [attr.aria-label]="categoria().etiqueta">
+          <ion-icon [name]="categoria().icono" aria-hidden="true"></ion-icon>
+        </div>
+      }
+    </ion-thumbnail>
+    <ion-label>
+      <div class="fila-superior">
+        <span class="estado {{ reporte().estado }}">
+          <ion-icon [name]="estado().icono" aria-hidden="true"></ion-icon>{{ estado().etiqueta }}
+        </span>
+        @if (reporte().sync === 'pendiente') {
+          <ion-icon class="icono-sync" name="cloud-upload-outline" aria-label="Pendiente de sincronizar"></ion-icon>
+        } @else if (reporte().sync === 'error') {
+          <ion-icon class="icono-sync error" name="alert-circle-outline" aria-label="Error al sincronizar"></ion-icon>
+        }
+      </div>
+      <h2>{{ reporte().titulo }}</h2>
+      <p class="direccion">
+        <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+        <span>{{ reporte().direccion || 'Sin dirección' }}</span>
+      </p>
+      <div class="fila-inferior">
+        <ion-chip [outline]="true" class="chip-categoria">{{ categoria().etiqueta }}</ion-chip>
+        @if (reporte().prioridad === 'alta') {
+          <ion-chip color="danger" class="chip-prioridad">Prioridad alta</ion-chip>
+        }
+        <span class="fecha">{{ reporte().creadoEn | date: 'd MMM, HH:mm' }}</span>
+      </div>
+    </ion-label>
+  </ion-item>
+</ion-card>

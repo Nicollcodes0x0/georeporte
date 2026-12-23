@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menú"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Resumen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <h2 class="titulo-seccion">Incidencias registradas</h2>
+  <!-- Balance: grilla de 2×2 con indicadores del mismo tamaño -->
+  <ion-grid class="indicadores">
+    <ion-row>
+      <ion-col size="6">
+        <div class="indicador total"><strong data-prueba="total">{{ resumen().total }}</strong><span>Total</span></div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="indicador pendiente"><strong>{{ resumen().pendiente }}</strong><span>Pendientes</span></div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="indicador revision"><strong>{{ resumen().revision }}</strong><span>En revisión</span></div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="indicador resuelto"><strong>{{ resumen().resuelto }}</strong><span>Resueltos</span></div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  @if (resumen().total > 0) {
+  <div class="tarjeta">
+    <div
+      class="barra-estados"
+      role="img"
+      [attr.aria-label]="'Distribución: ' + resumen().pendiente + ' pendientes, ' + resumen().revision + ' en revisión, ' + resumen().resuelto + ' resueltos'"
+    >
+      <span class="pendiente" [style.width.%]="porcentajes().pendiente"></span>
+      <span class="revision" [style.width.%]="porcentajes().revision"></span>
+      <span class="resuelto" [style.width.%]="porcentajes().resuelto"></span>
+    </div>
+    <p class="texto-meta leyenda">
+      {{ porcentajes().resuelto.toFixed(0) }} % resueltos · {{ resumen().alta }} de prioridad alta sin resolver
+    </p>
+  </div>
+
+  <h2 class="titulo-seccion">Por categoría</h2>
+  <div class="tarjeta categorias">
+    @for (c of porCategoria(); track c.etiqueta) {
+    <div class="fila-categoria">
+      <span class="nombre">{{ c.etiqueta }}</span>
+      <div class="pista"><span [style.width.%]="c.ancho"></span></div>
+      <strong>{{ c.cantidad }}</strong>
+    </div>
+    }
+  </div>
+  } @if (urgentes().length) {
+  <h2 class="titulo-seccion">Urgentes sin resolver</h2>
+  @for (r of urgentes(); track r.id) {
+  <a class="tarjeta urgente" [routerLink]="['/reporte', r.id]">
+    <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
+    <div>
+      <strong>{{ r.titulo }}</strong>
+      <span class="texto-meta">{{ r.direccion || 'Sin dirección' }}</span>
+    </div>
+  </a>
+  } }
+
+  <h2 class="titulo-seccion">Sincronización</h2>
+  <div class="tarjeta sync">
+    <div class="fila-sync">
+      <ion-icon
+        [name]="red.enLinea() ? 'cloud-done-outline' : 'cloud-offline-outline'"
+        [class.offline]="!red.enLinea()"
+        aria-hidden="true"
+      ></ion-icon>
+      <div>
+        <strong>{{ red.enLinea() ? 'Conectado' : 'Sin conexión' }}</strong>
+        <span class="texto-meta" data-prueba="pendientes">
+          {{ servicio.pendientes() }} {{ servicio.pendientes() === 1 ? 'cambio pendiente' : 'cambios pendientes' }} @if
+          (servicio.ultimaSync(); as u) { · última sincronización {{ u | date: 'HH:mm' }} }
+        </span>
+      </div>
+    </div>
+    <div class="botones">
+      <ion-button
+        size="small"
+        (click)="sincronizar()"
+        [disabled]="!red.enLinea() || servicio.cargando()"
+        data-prueba="sincronizar"
+      >
+        @if (servicio.cargando()) {
+        <ion-spinner name="crescent" slot="start"></ion-spinner>
+        } @else {
+        <ion-icon slot="start" name="sync-outline" aria-hidden="true"></ion-icon>
+        } Sincronizar ahora
+      </ion-button>
+      <ion-button size="small" fill="clear" routerLink="/estado">
+        <ion-icon slot="start" name="pulse-outline" aria-hidden="true"></ion-icon>
+        Ver red y caché
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>GeoReporte</title>
+    <base href="/" />
+
+    <!--
+      Política de seguridad de contenido (CSP): solo se ejecuta código de la app
+      y solo se conecta con las APIs que GeoReporte necesita.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob: https://tile.openstreetmap.org;
+        font-src 'self' data:;
+        connect-src 'self' data: blob: http://localhost:* ws://localhost:* http://127.0.0.1:* http://10.0.2.2:*
+          https://my-json-server.typicode.com https://*.mockapi.io https://jsonplaceholder.typicode.com
+          https://nominatim.openstreetmap.org https://api.open-meteo.com;
+        object-src 'none';
+        base-uri 'self'"
+    />
+
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0b5d6b" />
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
+    <script src="assets/compatibilidad.js"></script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

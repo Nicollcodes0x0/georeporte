@@ -1,0 +1,14 @@
+# Dependencias y compilados (se reconstruyen con npm install / ionic build)
+node_modules/
+www/
+dist/
+.angular/
+android/
+ios/
+.gradle/
+coverage/
+reportes/
+test-results/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+.tarjeta-reporte {
+  margin: 0 0 var(--gr-espacio-3);
+  border-radius: var(--gr-radio);
+  box-shadow: var(--gr-sombra);
+}
+
+ion-item {
+  --padding-start: var(--gr-espacio-3);
+  --inner-padding-end: var(--gr-espacio-3);
+  --padding-top: var(--gr-espacio-3);
+  --padding-bottom: var(--gr-espacio-3);
+  align-items: flex-start;
+}
+
+/* Proporción: la miniatura ocupa ~25 % del ancho y deja espacio al texto */
+.miniatura {
+  --size: 76px;
+  --border-radius: var(--gr-radio-chico);
+  margin: var(--gr-espacio-1) var(--gr-espacio-3) 0 0;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.sin-foto {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--gr-radio-chico);
+  background: #e3eef0;
+  display: grid;
+  place-items: center;
+
+  ion-icon {
+    font-size: 30px;
+    color: var(--ion-color-primary);
+  }
+}
+
+ion-label {
+  margin: 0;
+  white-space: normal;
+}
+
+.fila-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--gr-espacio-1);
+}
+
+.icono-sync {
+  font-size: 18px;
+  color: var(--gr-pendiente);
+
+  &.error {
+    color: var(--ion-color-danger);
+  }
+}
+
+/* Jerarquía visual: el título es el elemento más destacado de la tarjeta */
+h2 {
+  font-size: var(--gr-texto-subtitulo);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: var(--gr-espacio-1) 0;
+  color: var(--ion-text-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.direccion {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--gr-texto-meta);
+  color: var(--gr-texto-secundario);
+  margin: 0 0 var(--gr-espacio-2);
+
+  ion-icon {
+    flex-shrink: 0;
+  }
+
+  span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.fila-inferior {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gr-espacio-1);
+}
+
+ion-chip {
+  margin: 0;
+  height: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.chip-categoria {
+  --color: var(--gr-texto-secundario);
+  border-color: var(--gr-borde);
+}
+
+.fecha {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--gr-texto-secundario);
+}

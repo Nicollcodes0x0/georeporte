@@ -1,0 +1,129 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/reportes" text="" data-prueba="volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+    @if (reporte(); as r) {
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/reporte', r.id, 'editar']" aria-label="Editar reporte" data-prueba="editar">
+        <ion-icon slot="icon-only" name="create-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (reporte(); as r) { @if (foto(); as f) {
+  <div class="foto">
+    <img [src]="f" [alt]="'Foto de ' + r.titulo" data-prueba="foto-detalle" />
+  </div>
+  }
+
+  <div class="encabezado">
+    <div class="insignias">
+      <span class="estado {{ r.estado }}" data-prueba="estado-detalle">
+        <ion-icon [name]="estadoActual()!.icono" aria-hidden="true"></ion-icon>{{ estadoActual()!.etiqueta }}
+      </span>
+      <ion-chip [outline]="true">{{ categoria()!.etiqueta }}</ion-chip>
+      <ion-chip [color]="prioridad()!.color">Prioridad {{ prioridad()!.etiqueta.toLowerCase() }}</ion-chip>
+    </div>
+    <h1 data-prueba="titulo-detalle">{{ r.titulo }}</h1>
+    <p class="descripcion">{{ r.descripcion }}</p>
+  </div>
+
+  <h2 class="titulo-seccion">Cambiar estado</h2>
+  <div class="selector-estado" role="group" aria-label="Estado del reporte">
+    @for (e of estados; track e.valor) {
+    <button
+      type="button"
+      class="opcion {{ e.valor }}"
+      [class.activa]="r.estado === e.valor"
+      [attr.aria-pressed]="r.estado === e.valor"
+      (click)="cambiarEstado(e.valor)"
+      [attr.data-prueba]="'estado-' + e.valor"
+    >
+      <ion-icon [name]="e.icono" aria-hidden="true"></ion-icon>
+      {{ e.etiqueta }}
+    </button>
+    }
+  </div>
+
+  <h2 class="titulo-seccion">Ubicación y contexto</h2>
+  @if (mapa(); as m) {
+  <div class="mapa" aria-label="Mapa de la ubicación">
+    <div class="lienzo" [style.transform]="'translate(-' + m.px + 'px, -' + m.py + 'px)'">
+      @for (t of m.teselas; track t.url) {
+      <img [src]="t.url" alt="" [style.left.px]="t.col * 256" [style.top.px]="t.fila * 256" loading="lazy" />
+      }
+    </div>
+    <ion-icon class="pin" name="location-outline" aria-hidden="true"></ion-icon>
+    <span class="atribucion">© OpenStreetMap</span>
+  </div>
+  }
+  <ion-list class="tarjeta datos" lines="full">
+    <ion-item>
+      <ion-icon slot="start" name="location-outline" aria-hidden="true"></ion-icon>
+      <ion-label>
+        <p>Dirección</p>
+        <h3>{{ r.direccion || 'Sin dirección' }}</h3>
+        @if (r.ubicacion; as u) {
+        <p>
+          {{ u.latitud | number: '1.5-5' }}, {{ u.longitud | number: '1.5-5' }}{{ u.precision ? ' · ±' + u.precision + '
+          m' : '' }}
+        </p>
+        }
+      </ion-label>
+    </ion-item>
+    @if (r.clima; as c) {
+    <ion-item>
+      <ion-icon slot="start" [name]="c.icono" aria-hidden="true"></ion-icon>
+      <ion-label>
+        <p>Clima al registrar</p>
+        <h3>{{ c.temperatura }} °C · {{ c.descripcion }}</h3>
+      </ion-label>
+    </ion-item>
+    }
+    <ion-item>
+      <ion-icon slot="start" name="calendar-outline" aria-hidden="true"></ion-icon>
+      <ion-label>
+        <p>Registrado</p>
+        <h3>{{ r.creadoEn | date: "EEEE d 'de' MMMM, HH:mm" }}</h3>
+      </ion-label>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-icon
+        slot="start"
+        [name]="r.sync === 'sincronizado' ? 'cloud-done-outline' : 'cloud-upload-outline'"
+        aria-hidden="true"
+      ></ion-icon>
+      <ion-label>
+        <p>Sincronización</p>
+        <h3 data-prueba="sync-detalle">
+          {{ r.sync === 'sincronizado' ? 'Guardado en el servidor' : r.sync === 'pendiente' ? 'Pendiente de envío' :
+          'Error al enviar' }}
+        </h3>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="acciones">
+    <ion-button expand="block" fill="outline" [routerLink]="['/reporte', r.id, 'editar']">
+      <ion-icon slot="start" name="create-outline" aria-hidden="true"></ion-icon>
+      Editar reporte
+    </ion-button>
+    <ion-button expand="block" fill="clear" color="danger" (click)="confirmarEliminar()" data-prueba="eliminar">
+      <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+      Eliminar
+    </ion-button>
+  </div>
+  } @else {
+  <div class="vacio">
+    <div class="icono-vacio"><ion-icon name="trash-outline" aria-hidden="true"></ion-icon></div>
+    <h2>Reporte no encontrado</h2>
+    <p>Puede que haya sido eliminado.</p>
+    <ion-button routerLink="/tabs/reportes">Volver a la lista</ion-button>
+  </div>
+  }
+</ion-content>

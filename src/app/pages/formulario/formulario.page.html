@@ -1,0 +1,213 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      @if (editando()) {
+      <ion-back-button defaultHref="/tabs/reportes" text=""></ion-back-button>
+      } @else {
+      <ion-menu-button aria-label="Abrir menú"></ion-menu-button>
+      }
+    </ion-buttons>
+    <ion-title>{{ editando() ? 'Editar reporte' : 'Nuevo reporte' }}</ion-title>
+  </ion-toolbar>
+  @if (!red.enLinea()) {
+  <div class="banner-offline" role="status">
+    <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+    Sin conexión: el reporte se guardará en el teléfono y se enviará después.
+  </div>
+  }
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+    <!-- 1. Evidencia fotográfica -->
+    <h2 class="titulo-seccion">1 · Foto de la incidencia</h2>
+    <div class="tarjeta bloque-foto">
+      @if (foto(); as f) {
+      <div class="vista-previa">
+        <img [src]="f.completa" alt="Vista previa de la foto" data-prueba="vista-previa" />
+        <button type="button" class="quitar" (click)="quitarFoto()" aria-label="Quitar foto">
+          <ion-icon name="close-circle" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+      <p class="texto-meta peso">Optimizada: {{ f.detalle }}</p>
+      } @else {
+      <p class="texto-meta ayuda">Una foto ayuda a los inspectores a ubicar y evaluar el problema.</p>
+      }
+      <div class="botones-foto">
+        <ion-button type="button" (click)="tomarFoto('camara')" [disabled]="tomandoFoto()" data-prueba="tomar-foto">
+          @if (tomandoFoto()) {
+          <ion-spinner name="crescent" slot="start"></ion-spinner>
+          } @else {
+          <ion-icon name="camera-outline" slot="start" aria-hidden="true"></ion-icon>
+          } {{ foto() ? 'Tomar otra' : 'Tomar foto' }}
+        </ion-button>
+        <ion-button
+          type="button"
+          fill="outline"
+          (click)="tomarFoto('galeria')"
+          [disabled]="tomandoFoto()"
+          data-prueba="galeria"
+        >
+          <ion-icon name="images-outline" slot="start" aria-hidden="true"></ion-icon>
+          Galería
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- 2. Datos de la incidencia -->
+    <h2 class="titulo-seccion">2 · Detalle</h2>
+    <ion-list class="tarjeta campos" lines="none">
+      <ion-item>
+        <ion-input
+          formControlName="titulo"
+          label="Título *"
+          labelPlacement="stacked"
+          placeholder="Ej: Bache profundo frente al paradero"
+          [counter]="true"
+          maxlength="80"
+          name="titulo"
+          data-prueba="campo-titulo"
+          [class.ion-invalid]="error('titulo')"
+          [class.ion-touched]="error('titulo')"
+          [errorText]="error('titulo') ?? ''"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-select
+          formControlName="categoria"
+          label="Categoría *"
+          labelPlacement="stacked"
+          placeholder="Selecciona el tipo"
+          interface="action-sheet"
+          [cancelText]="'Cancelar'"
+          data-prueba="campo-categoria"
+        >
+          @for (c of categorias; track c[0]) {
+          <ion-select-option [value]="c[0]">{{ c[1].etiqueta }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      @if (error('categoria'); as e) {
+      <ion-note color="danger" class="error-campo">{{ e }}</ion-note>
+      }
+      <ion-item>
+        <ion-select
+          formControlName="prioridad"
+          label="Prioridad"
+          labelPlacement="stacked"
+          interface="popover"
+          data-prueba="campo-prioridad"
+        >
+          @for (p of prioridades; track p[0]) {
+          <ion-select-option [value]="p[0]">{{ p[1].etiqueta }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-textarea
+          formControlName="descripcion"
+          label="Descripción *"
+          labelPlacement="stacked"
+          placeholder="¿Qué ocurre y desde cuándo? ¿Hay riesgo para peatones o autos?"
+          [autoGrow]="true"
+          rows="3"
+          [counter]="true"
+          maxlength="500"
+          name="descripcion"
+          data-prueba="campo-descripcion"
+          [class.ion-invalid]="error('descripcion')"
+          [class.ion-touched]="error('descripcion')"
+          [errorText]="error('descripcion') ?? ''"
+        ></ion-textarea>
+      </ion-item>
+    </ion-list>
+
+    <!-- 3. Ubicación -->
+    <h2 class="titulo-seccion">3 · Ubicación</h2>
+    <div class="tarjeta bloque-ubicacion" data-prueba="bloque-ubicacion">
+      @if (ubicando()) {
+      <div class="fila-estado">
+        <ion-spinner name="crescent"></ion-spinner>
+        <span>Obteniendo ubicación GPS…</span>
+      </div>
+      } @else if (ubicacion(); as u) {
+      <div class="ubicacion-ok">
+        <ion-icon name="location-outline" aria-hidden="true" class="icono-ubicacion"></ion-icon>
+        <div>
+          <strong data-prueba="direccion">
+            @if (enriqueciendo() && !direccion()) { Buscando dirección… } @else { {{ direccion() || 'Dirección no
+            disponible' }} }
+          </strong>
+          <span class="texto-meta" data-prueba="coordenadas">
+            {{ u.latitud | number: '1.5-5' }}, {{ u.longitud | number: '1.5-5' }} @if (u.precision > 0) { · ±{{
+            u.precision }} m }
+          </span>
+          @if (clima(); as c) {
+          <span class="clima" data-prueba="clima">
+            <ion-icon [name]="c.icono" aria-hidden="true"></ion-icon>{{ c.temperatura }} °C · {{ c.descripcion }}
+          </span>
+          } @else if (enriqueciendo()) {
+          <span class="texto-meta">Consultando el clima…</span>
+          }
+        </div>
+      </div>
+      } @else if (errorUbicacion(); as e) {
+      <div class="aviso" role="alert">
+        <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+        <span>{{ e }}</span>
+      </div>
+      } @else {
+      <p class="texto-meta">Se usará tu ubicación actual para que el equipo llegue al lugar exacto.</p>
+      }
+
+      <div class="botones-ubicacion">
+        <ion-button
+          type="button"
+          fill="outline"
+          size="small"
+          (click)="obtenerUbicacion()"
+          [disabled]="ubicando()"
+          data-prueba="actualizar-gps"
+        >
+          <ion-icon name="locate-outline" slot="start" aria-hidden="true"></ion-icon>
+          {{ ubicacion() ? 'Actualizar GPS' : 'Usar mi ubicación' }}
+        </ion-button>
+        <ion-button
+          type="button"
+          fill="clear"
+          size="small"
+          (click)="modoBusqueda.set(!modoBusqueda())"
+          data-prueba="buscar-direccion"
+        >
+          <ion-icon name="search-outline" slot="start" aria-hidden="true"></ion-icon>
+          Buscar dirección
+        </ion-button>
+      </div>
+
+      @if (modoBusqueda()) {
+      <ion-searchbar
+        placeholder="Ej: Alameda 1050, Santiago"
+        (ionInput)="buscarDireccion($event)"
+        [disabled]="!red.enLinea()"
+        data-prueba="buscador-direccion"
+      ></ion-searchbar>
+      @if (buscando()) {
+      <div class="fila-estado"><ion-spinner name="dots"></ion-spinner><span>Buscando…</span></div>
+      } @for (l of resultados(); track l.nombre) {
+      <ion-item button detail="false" (click)="elegirLugar(l)" class="resultado">
+        <ion-icon name="navigate-outline" slot="start" aria-hidden="true"></ion-icon>
+        <ion-label class="ion-text-wrap">{{ l.nombre }}</ion-label>
+      </ion-item>
+      } }
+    </div>
+
+    <ion-button type="submit" expand="block" class="boton-guardar" [disabled]="guardando()" data-prueba="guardar">
+      @if (guardando()) {
+      <ion-spinner name="crescent" slot="start"></ion-spinner>
+      Guardando… } @else {
+      <ion-icon name="save-outline" slot="start" aria-hidden="true"></ion-icon>
+      {{ editando() ? 'Guardar cambios' : 'Enviar reporte' }} }
+    </ion-button>
+    <p class="texto-meta ion-text-center obligatorios">* Campos obligatorios</p>
+  </form>
+</ion-content>

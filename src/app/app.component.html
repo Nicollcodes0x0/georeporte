@@ -1,0 +1,59 @@
+<ion-app>
+  <ion-menu contentId="contenido-principal" type="overlay" data-prueba="menu">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>GeoReporte</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <div class="estado-conexion" [class.offline]="!red.enLinea()">
+        <ion-icon [name]="red.enLinea() ? 'cloud-done-outline' : 'cloud-offline-outline'" aria-hidden="true"></ion-icon>
+        <div>
+          <strong>{{ red.enLinea() ? 'En línea' : 'Sin conexión' }}</strong>
+          <span>
+            @if (reportes.pendientes() > 0) {
+              {{ reportes.pendientes() }} {{ reportes.pendientes() === 1 ? 'cambio pendiente' : 'cambios pendientes' }}
+            } @else {
+              Todo sincronizado
+            }
+          </span>
+        </div>
+      </div>
+
+      <ion-list lines="none">
+        <ion-list-header>Filtros rápidos</ion-list-header>
+        @for (f of filtrosRapidos; track f.etiqueta) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" (click)="aplicarFiltro(f.estado, f.soloAlta)">
+              <ion-icon slot="start" [name]="f.icono" aria-hidden="true"></ion-icon>
+              <ion-label>{{ f.etiqueta }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+      </ion-list>
+
+      <ion-list lines="none">
+        <ion-list-header>Datos</ion-list-header>
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item button detail="false" (click)="sincronizarAhora()" data-prueba="menu-sincronizar">
+            <ion-icon slot="start" name="sync-outline" aria-hidden="true"></ion-icon>
+            <ion-label>Sincronizar ahora</ion-label>
+            @if (reportes.pendientes() > 0) {
+              <ion-badge slot="end" color="secondary">{{ reportes.pendientes() }}</ion-badge>
+            }
+          </ion-item>
+        </ion-menu-toggle>
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item button detail="false" routerLink="/estado" data-prueba="menu-estado">
+            <ion-icon slot="start" name="pulse-outline" aria-hidden="true"></ion-icon>
+            <ion-label>Estado de red y caché</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+      <ion-note class="version">GeoReporte 1.0 · Ionic + Angular + Capacitor</ion-note>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="contenido-principal"></ion-router-outlet>
+</ion-app>

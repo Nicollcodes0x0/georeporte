@@ -1,0 +1,60 @@
+ion-menu ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.estado-conexion {
+  display: flex;
+  align-items: center;
+  gap: var(--gr-espacio-3);
+  margin: var(--gr-espacio-4);
+  padding: var(--gr-espacio-3) var(--gr-espacio-4);
+  border-radius: var(--gr-radio);
+  background: var(--gr-resuelto-fondo);
+  color: var(--gr-resuelto);
+
+  ion-icon {
+    font-size: 26px;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  span {
+    font-size: var(--gr-texto-meta);
+    color: var(--ion-text-color);
+  }
+
+  &.offline {
+    background: var(--gr-offline-fondo);
+    color: var(--gr-offline);
+  }
+}
+
+ion-list-header {
+  font-size: var(--gr-texto-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gr-texto-secundario);
+  min-height: 36px;
+}
+
+ion-item {
+  --min-height: var(--gr-tactil);
+  --border-radius: var(--gr-radio-chico);
+  margin: 0 var(--gr-espacio-2);
+  font-weight: 500;
+
+  ion-icon {
+    color: var(--ion-color-primary);
+  }
+}
+
+.version {
+  display: block;
+  padding: var(--gr-espacio-5) var(--gr-espacio-4);
+  font-size: var(--gr-texto-meta);
+}

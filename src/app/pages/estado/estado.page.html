@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/reportes" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Red y caché</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="tarjeta conexion" [class.offline]="!red.enLinea()" data-prueba="estado-red">
+    <span class="punto" aria-hidden="true"></span>
+    <div>
+      <strong>{{ red.enLinea() ? 'En línea' : 'Sin conexión' }}</strong>
+      <span class="texto-meta">Tipo de red: {{ red.tipo() }}</span>
+    </div>
+  </div>
+
+  <h2 class="titulo-seccion">Monitor de red</h2>
+  <div class="metricas">
+    <div><strong>{{ monitor.resumen().red }}</strong><span>a la red</span></div>
+    <div><strong>{{ monitor.resumen().cache }}</strong><span>desde caché</span></div>
+    <div><strong>{{ monitor.resumen().canceladas }}</strong><span>canceladas</span></div>
+    <div><strong>{{ monitor.resumen().promedioMs }} ms</strong><span>latencia media</span></div>
+    <div><strong>{{ monitor.resumen().reintentos }}</strong><span>reintentos</span></div>
+    <div><strong>{{ kb(monitor.resumen().bytes) }}</strong><span>descargados</span></div>
+  </div>
+
+  <div class="tarjeta peticiones" data-prueba="monitor-red">
+    @for (p of peticiones(); track p.id) {
+    <div class="peticion">
+      <span class="metodo {{ p.metodo.toLowerCase() }}">{{ p.metodo }}</span>
+      <span class="destino">{{ p.destino }}</span>
+      <span class="resultado {{ p.resultado }}">
+        @switch (p.resultado) { @case ('cache') { caché } @case ('cancelada') { cancelada } @case ('reintento') {
+        reintento } @default { {{ p.estado }} · {{ p.duracionMs }} ms } }
+      </span>
+    </div>
+    } @empty {
+    <p class="texto-meta">Aún no hay peticiones registradas.</p>
+    }
+  </div>
+
+  <h2 class="titulo-seccion">Caché local y cola offline</h2>
+  <div class="tarjeta">
+    <p class="dato"><span>Reportes guardados en el teléfono</span><strong>{{ reportes.reportes().length }}</strong></p>
+    <p class="dato"><span>Operaciones en cola</span><strong data-prueba="cola">{{ reportes.pendientes() }}</strong></p>
+    @for (op of reportes.cola(); track op.id) {
+    <p class="texto-meta operacion">
+      {{ op.tipo }} · {{ op.creadaEn | date: 'HH:mm:ss' }} · intentos: {{ op.intentos }}
+    </p>
+    }
+    <p class="dato">
+      <span>Última sincronización</span>
+      <strong>{{ reportes.ultimaSync() ? (reportes.ultimaSync() | date: 'dd/MM HH:mm') : '—' }}</strong>
+    </p>
+    <ion-button fill="clear" color="danger" size="small" (click)="vaciarCache()">
+      <ion-icon slot="start" name="trash-bin-outline" aria-hidden="true"></ion-icon>
+      Vaciar caché
+    </ion-button>
+  </div>
+
+  <h2 class="titulo-seccion">Permisos</h2>
+  <div class="tarjeta">
+    <p class="dato">
+      <span><ion-icon name="camera-outline" aria-hidden="true"></ion-icon> Cámara</span>
+      <strong class="permiso {{ perifericos.permisoCamara() }}"
+        >{{ etiquetasPermiso[perifericos.permisoCamara()] }}</strong
+      >
+    </p>
+    <p class="dato">
+      <span><ion-icon name="locate-outline" aria-hidden="true"></ion-icon> Ubicación</span>
+      <strong class="permiso {{ perifericos.permisoUbicacion() }}"
+        >{{ etiquetasPermiso[perifericos.permisoUbicacion()] }}</strong
+      >
+    </p>
+  </div>
+
+  <h2 class="titulo-seccion">Registro de eventos</h2>
+  <div class="tarjeta eventos">
+    @for (e of eventos(); track e.id) {
+    <p class="evento {{ e.nivel }}"><span>{{ e.fecha | date: 'HH:mm:ss' }}</span> [{{ e.origen }}] {{ e.mensaje }}</p>
+    } @empty {
+    <p class="texto-meta">Sin eventos.</p>
+    }
+  </div>
+</ion-content>

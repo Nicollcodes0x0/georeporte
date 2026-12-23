@@ -1,0 +1,165 @@
+/*
+ * Estilos globales de GeoReporte.
+ * Usan las variables de theme/variables.scss para mantener el mismo ritmo visual en todas las vistas.
+ */
+@import "@fontsource/figtree/latin-400.css";
+@import "@fontsource/figtree/latin-500.css";
+@import "@fontsource/figtree/latin-600.css";
+@import "@fontsource/figtree/latin-700.css";
+
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/text-alignment.css";
+
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: #fff;
+  --min-height: 56px;
+}
+
+ion-toolbar ion-title {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.01em;
+}
+
+ion-toolbar.barra-secundaria {
+  --background: var(--ion-color-primary);
+  --padding-start: var(--gr-espacio-3);
+  --padding-end: var(--gr-espacio-3);
+  --padding-bottom: var(--gr-espacio-2);
+}
+
+ion-content {
+  --padding-start: var(--gr-espacio-4);
+  --padding-end: var(--gr-espacio-4);
+}
+
+/* Botones: altura mínima de 44 px y esquinas coherentes */
+ion-button {
+  --border-radius: var(--gr-radio-chico);
+  min-height: var(--gr-tactil);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Insignias de estado: color + ícono + texto (no dependen solo del color) */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-size: var(--gr-texto-meta);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  ion-icon {
+    font-size: 14px;
+  }
+
+  &.pendiente {
+    color: var(--gr-pendiente);
+    background: var(--gr-pendiente-fondo);
+  }
+  &.revision {
+    color: var(--gr-revision);
+    background: var(--gr-revision-fondo);
+  }
+  &.resuelto {
+    color: var(--gr-resuelto);
+    background: var(--gr-resuelto-fondo);
+  }
+  &.offline {
+    color: var(--gr-offline);
+    background: var(--gr-offline-fondo);
+  }
+}
+
+.tarjeta {
+  background: var(--gr-superficie);
+  border-radius: var(--gr-radio);
+  box-shadow: var(--gr-sombra);
+  padding: var(--gr-espacio-4);
+  margin-bottom: var(--gr-espacio-3);
+}
+
+.titulo-seccion {
+  margin: var(--gr-espacio-5) 0 var(--gr-espacio-2);
+  font-size: var(--gr-texto-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gr-texto-secundario);
+}
+
+.texto-meta {
+  font-size: var(--gr-texto-meta);
+  color: var(--gr-texto-secundario);
+}
+
+/* Banner de "Sin conexión" */
+.banner-offline {
+  display: flex;
+  align-items: center;
+  gap: var(--gr-espacio-2);
+  padding: var(--gr-espacio-2) var(--gr-espacio-4);
+  background: var(--gr-offline);
+  color: #fff;
+  font-size: var(--gr-texto-meta);
+  font-weight: 600;
+
+  ion-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+/* Estado vacío: ilustración simple + mensaje + acción directa */
+.vacio {
+  text-align: center;
+  padding: var(--gr-espacio-6) var(--gr-espacio-4);
+  color: var(--gr-texto-secundario);
+
+  .icono-vacio {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto var(--gr-espacio-3);
+    border-radius: 50%;
+    background: #e3eef0;
+    display: grid;
+    place-items: center;
+
+    ion-icon {
+      font-size: 34px;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  h2 {
+    font-size: var(--gr-texto-subtitulo);
+    font-weight: 700;
+    color: var(--ion-text-color);
+    margin: 0 0 var(--gr-espacio-1);
+  }
+
+  p {
+    margin: 0 0 var(--gr-espacio-4);
+    font-size: var(--gr-texto-cuerpo);
+  }
+}
+
+.oculto-accesible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

@@ -1,0 +1,87 @@
+/*
+ * Variables de diseño de GeoReporte (sistema visual).
+ * Toda la app usa estas variables: así el ritmo (espaciados, bordes, tipografía)
+ * y el contraste de colores son iguales en todas las pantallas.
+ */
+:root {
+  /* Tipografía: Figtree, incluida en la app para funcionar sin conexión */
+  --ion-font-family: 'Figtree', system-ui, sans-serif;
+
+  /* Color primario: azul petróleo municipal (contraste 7,1:1 con texto blanco) */
+  --ion-color-primary: #0b5d6b;
+  --ion-color-primary-rgb: 11, 93, 107;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0a525e;
+  --ion-color-primary-tint: #236d7a;
+
+  /* Acento: ámbar para la acción principal (botón flotante "Nuevo") */
+  --ion-color-secondary: #f2a516;
+  --ion-color-secondary-rgb: 242, 165, 22;
+  --ion-color-secondary-contrast: #1f1a10;
+  --ion-color-secondary-contrast-rgb: 31, 26, 16;
+  --ion-color-secondary-shade: #d59113;
+  --ion-color-secondary-tint: #f3ae2d;
+
+  --ion-color-danger: #c2362b;
+  --ion-color-danger-rgb: 194, 54, 43;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ab3026;
+  --ion-color-danger-tint: #c84a40;
+
+  --ion-color-success: #15803d;
+  --ion-color-success-rgb: 21, 128, 61;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #127136;
+  --ion-color-success-tint: #2c8d50;
+
+  --ion-color-medium: #52626b;
+  --ion-color-medium-rgb: 82, 98, 107;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #48565e;
+  --ion-color-medium-tint: #63727a;
+
+  /* Estados de una incidencia: cada uno con color e ícono propios (no solo color) */
+  --gr-pendiente: #b45309;
+  --gr-pendiente-fondo: #fef3c7;
+  --gr-revision: #1d4ed8;
+  --gr-revision-fondo: #dbeafe;
+  --gr-resuelto: #15803d;
+  --gr-resuelto-fondo: #dcfce7;
+  --gr-offline: #475569;
+  --gr-offline-fondo: #e2e8f0;
+
+  /* Superficies y texto */
+  --ion-background-color: #f4f6f8;
+  --ion-background-color-rgb: 244, 246, 248;
+  --ion-text-color: #14232b;
+  --ion-text-color-rgb: 20, 35, 43;
+  --gr-texto-secundario: #52626b;
+  --gr-superficie: #ffffff;
+  --gr-borde: #dde3e8;
+
+  /* Ritmo: escala de espaciado de 4 px */
+  --gr-espacio-1: 4px;
+  --gr-espacio-2: 8px;
+  --gr-espacio-3: 12px;
+  --gr-espacio-4: 16px;
+  --gr-espacio-5: 24px;
+  --gr-espacio-6: 32px;
+
+  /* Bordes y sombras */
+  --gr-radio: 14px;
+  --gr-radio-chico: 8px;
+  --gr-sombra: 0 1px 2px rgba(20, 35, 43, 0.06), 0 2px 8px rgba(20, 35, 43, 0.06);
+
+  /* Proporción: área táctil mínima recomendada */
+  --gr-tactil: 44px;
+
+  /* Escala tipográfica (jerarquía visual) */
+  --gr-texto-titulo: 1.375rem;
+  --gr-texto-subtitulo: 1.0625rem;
+  --gr-texto-cuerpo: 0.9375rem;
+  --gr-texto-meta: 0.8125rem;
+}
